@@ -1,0 +1,26 @@
+<InboxScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Inbox"
+            font_size: 28
+            size_hint_y: None
+            height: 60
+
+        ScrollView:
+            GridLayout:
+                id: email_container
+                cols: 1
+                spacing: 10
+                size_hint_y: None
+                height: self.minimum_height
+
+
+        Button:
+            text: "Back to Home"
+            size_hint_y: None
+            height: 50
+            on_press: root.go_back_home()

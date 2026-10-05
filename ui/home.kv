@@ -1,0 +1,29 @@
+<HomeScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 20
+
+        Label:
+            text: "Welcome!"
+            font_size: 32
+            size_hint_y: None
+            height: 80
+
+        Button:
+            text: "Inbox"
+            size_hint_y: None
+            height: 60
+            on_press: root.go_to_inbox()
+
+        Button:
+            text: "Send Email"
+            size_hint_y: None
+            height: 60
+            on_press: root.go_to_send_email()
+
+        Button:
+            text: "Logout"
+            size_hint_y: None
+            height: 60
+            on_press: root.logout()

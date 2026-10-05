@@ -1,0 +1,34 @@
+<ReadEmailScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            id: email_sender
+            text: "From: "
+            font_size: 20
+            size_hint_y: None
+            height: 50
+
+        Label:
+            id: email_subject
+            text: "Subject: "
+            font_size: 18
+            size_hint_y: None
+            height: 50
+
+        ScrollView:
+            Label:
+                id: email_body
+                text: ""
+                font_size: 16
+                size_hint_y: None
+                height: self.texture_size[1]
+                text_size: self.width, None
+
+        Button:
+            text: "Back to Inbox"
+            size_hint_y: None
+            height: 50
+            on_press: root.go_back_inbox()

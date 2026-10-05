@@ -1,0 +1,45 @@
+<LoginScreen>:
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 30
+        spacing: 20
+
+        Label:
+            text: "Login"
+            font_size: 32
+            size_hint_y: None
+            height: 80
+
+        TextInput:
+            id: email
+            hint_text: "Email"
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        TextInput:
+            id: password
+            hint_text: "Password"
+            password: True
+            multiline: False
+            size_hint_y: None
+            height: 50
+
+        Button:
+            text: "Login"
+            size_hint_y: None
+            height: 50
+            on_press: root.login_user()
+
+        Button:
+            text: "Sign Up"
+            size_hint_y: None
+            height: 50
+            on_press: root.signup_user()
+
+        Label:
+            id: status
+            text: ""
+            color: 1,0,0,1
+            size_hint_y: None
+            height: 30

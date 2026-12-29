@@ -23,7 +23,7 @@ and close actions.
 
 ## Typical flows
 
-1. Google sign-in starts a local OAuth redirect flow and stores credentials in
+1. Google  sign-in starts a local OAuth redirect flow and stores credentials in
    the operating-system keyring.
 2. Inbox refresh fetches Gmail messages, then attempts to update the optional
    local MySQL cache.

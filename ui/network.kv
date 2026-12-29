@@ -1,0 +1,177 @@
+#:import dp kivy.metrics.dp
+
+<NetworkScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: 'horizontal'
+        NavigationRail:
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(34), dp(24), dp(34), dp(20)
+            spacing: dp(12)
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(58)
+                BoxLayout:
+                    orientation: 'vertical'
+                    Label:
+                        text: 'Network activity'
+                        color: 0.12, 0.15, 0.22, 1
+                        font_size: '27sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    Label:
+                        text: 'Live results from real service and database operations'
+                        color: 0.44, 0.48, 0.55, 1
+                        font_size: '11sp'
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                QuietButton:
+                    text: 'Overview'
+                    size_hint: None, None
+                    size: dp(112), dp(38)
+                    on_release: root.back_home()
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(100)
+                spacing: dp(12)
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(15)
+                    spacing: dp(5)
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                    Label:
+                        text: 'GMAIL OAUTH + HTTPS'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '10sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    QuietButton:
+                        id: gmail_button
+                        text: 'Check Gmail'
+                        size_hint_y: None
+                        height: dp(38)
+                        on_release: root.check_gmail()
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(15)
+                    spacing: dp(5)
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                    Label:
+                        text: 'SMTP + STARTTLS'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '10sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    QuietButton:
+                        id: smtp_button
+                        text: 'Check SMTP'
+                        size_hint_y: None
+                        height: dp(38)
+                        on_release: root.check_smtp()
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(15)
+                    spacing: dp(5)
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(12)]
+                    Label:
+                        text: 'LOCAL MYSQL'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '10sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    QuietButton:
+                        id: mysql_button
+                        text: 'Check database'
+                        size_hint_y: None
+                        height: dp(38)
+                        on_release: root.check_mysql()
+            Label:
+                id: status
+                text: 'Checks are performed only when you request them or use the related feature.'
+                color: 0.42, 0.46, 0.53, 1
+                font_size: '11sp'
+                size_hint_y: None
+                height: dp(24)
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(30)
+                Label:
+                    text: 'Recent operations'
+                    color: 0.16, 0.19, 0.27, 1
+                    font_size: '14sp'
+                    bold: True
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    id: activity_count
+                    text: '0 recorded operation(s)'
+                    color: 0.46, 0.50, 0.57, 1
+                    font_size: '10sp'
+                    halign: 'right'
+                    valign: 'middle'
+                    text_size: self.size
+            ScrollView:
+                do_scroll_x: False
+                bar_width: dp(5)
+                BoxLayout:
+                    orientation: 'vertical'
+                    size_hint_y: None
+                    height: max(self.minimum_height, dp(80))
+                    spacing: dp(7)
+                    padding: 0, dp(2)
+                    Label:
+                        id: empty_state
+                        text: 'No network activity yet. Run a connection check to record an actual server response.'
+                        color: 0.48, 0.52, 0.59, 1
+                        font_size: '12sp'
+                        size_hint_y: None
+                        height: dp(62)
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.width, None
+                    GridLayout:
+                        id: activity_container
+                        cols: 1
+                        spacing: dp(7)
+                        size_hint_y: None
+                        height: self.minimum_height

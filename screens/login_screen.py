@@ -1,50 +1,51 @@
-from kivy.uix.screenmanager import Screen
+from kivy.app import App
 from kivy.lang import Builder
-import mysql.connector
+from kivy.uix.screenmanager import Screen
 
-Builder.load_file('ui/login.kv')
+from screens.async_support import run_in_background
+from services.gmail_api_client import get_profile
+from services.storage import check_connection
 
-def create_connection():
-    return mysql.connector.connect(
-        host="localhost",
-        user="root",          # your MySQL username
-        password="12345",  # your MySQL password
-        database="email_sender"       # your database name
-    )
+Builder.load_file("ui/login.kv")
+
 
 class LoginScreen(Screen):
-    def login_user(self):
-        email = self.ids.email.text
-        password = self.ids.password.text
-        
-        conn = create_connection()
-        cursor = conn.cursor()
-        cursor.execute("SELECT * FROM users WHERE email=%s AND password=%s", (email, password))
-        user = cursor.fetchone()
-        conn.close()
+    def connect_gmail(self):
+        self.ids.status.text = "Opening Google secure sign-in…"
+        run_in_background(
+            self,
+            self._connect_services,
+            self._connected,
+            self._connection_failed,
+        )
 
-        if user:
-            print("Login successful!")
-            self.manager.current = 'home'
-        else:
-            print("Login failed! Invalid credentials.")
+    @staticmethod
+    def _connect_services():
+        profile = get_profile()
+        try:
+            database_status = f"MySQL connected (server {check_connection()})"
+        except Exception as error:
+            database_status = f"MySQL unavailable: {error}"
+        return profile, database_status
 
-    def signup_user(self):
-        email = self.ids.email.text
-        password = self.ids.password.text
+    def _connected(self, result):
+        profile, database_status = result
+        account = profile.get("emailAddress", "").strip()
+        if not account:
+            self._connection_failed(
+                RuntimeError("Google returned a profile without an email address.")
+            )
+            return
+        App.get_running_app().user_email = account
+        self.manager.current = "home"
+        home = self.manager.get_screen("home")
+        home.set_account_status(account, database_status)
 
-        conn = create_connection()
-        cursor = conn.cursor()
-        
-        # Check if email already exists
-        cursor.execute("SELECT * FROM users WHERE email=%s", (email,))
-        existing = cursor.fetchone()
-        if existing:
-            print("Email already exists.")
-        else:
-            cursor.execute("INSERT INTO users (email, password) VALUES (%s, %s)", (email, password))
-            conn.commit()
-            print("Signup successful!")
-            self.manager.current = 'home'
+    def _connection_failed(self, error):
+        self.ids.status.text = f"Sign-in failed: {error}"
 
-        conn.close()
+    def set_busy(self, busy):
+        self.ids.connect_button.disabled = busy
+        self.ids.connect_button.text = (
+            "Connecting securely…" if busy else "Continue with Google"
+        )

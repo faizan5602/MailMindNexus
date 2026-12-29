@@ -1,17 +1,15 @@
-from kivy.uix.screenmanager import Screen
 from kivy.lang import Builder
+from kivy.uix.screenmanager import Screen
 
-Builder.load_file('ui/read_email.kv')
+Builder.load_file("ui/read_email.kv")
+
 
 class ReadEmailScreen(Screen):
     def display_email(self, email):
-        sender = email.get('sender', 'Unknown Sender')
-        subject = email.get('subject', 'No Subject')
-        body = email.get('body', 'No Body')
-
-        self.ids.email_sender.text = f"From: {sender}"
-        self.ids.email_subject.text = f"Subject: {subject}"
-        self.ids.email_body.text = body
+        self.ids.email_sender.text = email.get("sender", "Unknown sender")
+        self.ids.email_subject.text = email.get("subject", "No subject")
+        self.ids.email_date.text = email.get("date", "")
+        self.ids.email_body.text = email.get("body", "(No plain-text body)")
 
     def go_back_inbox(self):
-        self.manager.current = 'inbox'
+        self.manager.current = "inbox"

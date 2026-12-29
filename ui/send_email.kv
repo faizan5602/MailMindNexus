@@ -1,48 +1,149 @@
+#:import dp kivy.metrics.dp
+
 <SendEmailScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
     BoxLayout:
-        orientation: 'vertical'
-        padding: 20
-        spacing: 10
-
-        Label:
-            text: "Compose Email"
-            font_size: 28
-            size_hint_y: None
-            height: 60
-
-        TextInput:
-            id: to_email
-            hint_text: "To (Recipient Email)"
-            multiline: False
-            size_hint_y: None
-            height: 50
-
-        TextInput:
-            id: subject
-            hint_text: "Subject"
-            multiline: False
-            size_hint_y: None
-            height: 50
-
-        TextInput:
-            id: message
-            hint_text: "Message"
-            multiline: True
-            size_hint: (1, 5)
-
-        Button:
-            text: "Send Email"
-            size_hint_y: None
-            height: 50
-            on_press: root.send_email_from_app()
-
-        Button:
-            text: "Back to Home"
-            size_hint_y: None
-            height: 50
-            on_press: root.go_back_home()
-    
-        Label:
-            id: status
-            text: "Status will appear here."
-            color: 0, 1, 0, 1  
+        orientation: 'horizontal'
+        NavigationRail:
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(38), dp(26), dp(38), dp(22)
+            spacing: dp(13)
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: dp(54)
+                BoxLayout:
+                    orientation: 'vertical'
+                    Label:
+                        text: 'Compose'
+                        color: 0.12, 0.15, 0.22, 1
+                        font_size: '27sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    Label:
+                        text: 'A new message, ready when you are.'
+                        color: 0.44, 0.48, 0.55, 1
+                        font_size: '12sp'
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                QuietButton:
+                    text: 'Back to overview'
+                    size_hint: None, None
+                    size: dp(150), dp(40)
+                    on_release: root.go_back_home()
+            BoxLayout:
+                orientation: 'vertical'
+                padding: dp(24)
+                spacing: dp(11)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+                SoftInput:
+                    id: to_email
+                    hint_text: 'To — recipient email address'
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(44)
+                    padding: dp(12), dp(12)
+                SoftInput:
+                    id: subject
+                    hint_text: 'Subject'
+                    multiline: False
+                    size_hint_y: None
+                    height: dp(44)
+                    padding: dp(12), dp(12)
+                Label:
+                    text: 'MESSAGE'
+                    color: 0.43, 0.47, 0.55, 1
+                    font_size: '10sp'
+                    bold: True
+                    size_hint_y: None
+                    height: dp(18)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                SoftInput:
+                    id: message
+                    hint_text: 'Write your message…'
+                    multiline: True
+                    padding: dp(12)
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: dp(40)
+                    spacing: dp(10)
+                    PrimaryButton:
+                        id: send_button
+                        text: 'Send email'
+                        size_hint_x: None
+                        width: dp(140)
+                        on_release: root.send_email_from_app()
+                    Label:
+                        id: status
+                        text: 'Messages are sent through Gmail using STARTTLS.'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '11sp'
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: dp(116)
+                padding: dp(18), dp(12)
+                spacing: dp(7)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(14)]
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: dp(26)
+                    Label:
+                        text: 'Optional AI writing assistant'
+                        color: 0.16, 0.19, 0.27, 1
+                        font_size: '13sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    Label:
+                        id: ai_status
+                        text: 'AI is off — set OPENAI_API_KEY to enable'
+                        color: 0.44, 0.48, 0.55, 1
+                        font_size: '10sp'
+                        halign: 'right'
+                        valign: 'middle'
+                        text_size: self.size
+                BoxLayout:
+                    orientation: 'horizontal'
+                    spacing: dp(10)
+                    SoftInput:
+                        id: ai_brief
+                        hint_text: 'Briefly describe the message you want drafted'
+                        multiline: False
+                        padding: dp(11), dp(10)
+                    QuietButton:
+                        id: ai_button
+                        text: 'Draft with AI'
+                        size_hint_x: None
+                        width: dp(132)
+                        disabled: True
+                        on_release: root.generate_with_ai()

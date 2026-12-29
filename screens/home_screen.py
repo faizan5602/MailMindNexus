@@ -1,14 +1,28 @@
-from kivy.uix.screenmanager import Screen
+from kivy.app import App
 from kivy.lang import Builder
+from kivy.uix.screenmanager import Screen
 
-Builder.load_file('ui/home.kv')
+Builder.load_file("ui/home.kv")
+
 
 class HomeScreen(Screen):
+    def on_pre_enter(self, *args):
+        account = getattr(App.get_running_app(), "user_email", "")
+        self.ids.account_label.text = account or "Google account not connected"
+
+    def set_account_status(self, account, database_status):
+        self.ids.account_label.text = account
+        self.ids.database_label.text = database_status
+
     def go_to_inbox(self):
-        self.manager.current = 'inbox'
+        self.manager.current = "inbox"
 
     def go_to_send_email(self):
-        self.manager.current = 'send_email'
+        self.manager.current = "send_email"
+
+    def go_to_network(self):
+        self.manager.current = "network"
 
     def logout(self):
-        self.manager.current = 'login'
+        App.get_running_app().user_email = ""
+        self.manager.current = "login"

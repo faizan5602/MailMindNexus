@@ -1,0 +1,223 @@
+#:import dp kivy.metrics.dp
+
+<WindowControlButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    color: 0.83, 0.86, 0.93, 1
+    font_size: '17sp'
+    size_hint: None, None
+    size: dp(38), dp(30)
+    canvas.before:
+        Color:
+            rgba: (0.24, 0.28, 0.39, 1) if self.state == 'down' else (0.15, 0.18, 0.27, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(7)]
+
+<WindowHeader@BoxLayout>:
+    orientation: 'horizontal'
+    size_hint_y: None
+    height: dp(42)
+    padding: dp(18), 0, dp(12), 0
+    spacing: dp(10)
+    canvas.before:
+        Color:
+            rgba: 0.09, 0.11, 0.17, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: 'M'
+        color: 1, 1, 1, 1
+        bold: True
+        font_size: '14sp'
+        size_hint: None, None
+        size: dp(25), dp(25)
+        canvas.before:
+            Color:
+                rgba: 0.36, 0.39, 0.91, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [dp(7)]
+    Label:
+        text: 'MailMind'
+        color: 0.94, 0.95, 0.98, 1
+        bold: True
+        font_size: '13sp'
+        size_hint_x: None
+        width: dp(70)
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+    Label:
+        text: 'N E X U S  /  MAIL WORKSPACE'
+        color: 0.53, 0.58, 0.68, 1
+        font_size: '9sp'
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+    Widget:
+    WindowControlButton:
+        text: '—'
+        on_release: app.minimize_window()
+    WindowControlButton:
+        text: '×'
+        on_release: app.close_window()
+
+<NavButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    color: 0.79, 0.82, 0.88, 1
+    font_size: '14sp'
+    halign: 'left'
+    valign: 'middle'
+    text_size: self.size
+    padding: dp(17), 0
+    canvas.before:
+        Color:
+            rgba: (0.25, 0.29, 0.43, 1) if self.state == 'down' else (0.12, 0.15, 0.22, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
+
+<PrimaryButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    color: 1, 1, 1, 1
+    font_size: '14sp'
+    bold: True
+    canvas.before:
+        Color:
+            rgba: (0.34, 0.37, 0.88, 1) if self.state == 'normal' else (0.25, 0.27, 0.73, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
+
+<QuietButton@Button>:
+    background_normal: ''
+    background_down: ''
+    background_color: 0, 0, 0, 0
+    color: 0.30, 0.33, 0.42, 1
+    font_size: '13sp'
+    canvas.before:
+        Color:
+            rgba: (0.93, 0.94, 0.98, 1) if self.state == 'normal' else (0.86, 0.88, 0.95, 1)
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(10)]
+
+<SoftInput@TextInput>:
+    background_normal: ''
+    background_active: ''
+    background_color: 0, 0, 0, 0
+    foreground_color: 0.14, 0.17, 0.24, 1
+    hint_text_color: 0.52, 0.56, 0.64, 1
+    cursor_color: 0.34, 0.37, 0.88, 1
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.99, 1
+        RoundedRectangle:
+            pos: self.pos
+            size: self.size
+            radius: [dp(9)]
+
+<NavigationRail@BoxLayout>:
+    orientation: 'vertical'
+    size_hint_x: None
+    width: dp(246)
+    padding: dp(20), dp(26), dp(20), dp(18)
+    spacing: dp(12)
+    canvas.before:
+        Color:
+            rgba: 0.10, 0.12, 0.18, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    Label:
+        text: 'MailMind'
+        color: 1, 1, 1, 1
+        bold: True
+        font_size: '22sp'
+        size_hint_y: None
+        height: dp(42)
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+    Label:
+        text: 'N E X U S'
+        color: 0.58, 0.63, 0.74, 1
+        font_size: '10sp'
+        size_hint_y: None
+        height: dp(22)
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+    Widget:
+        size_hint_y: None
+        height: dp(20)
+    Label:
+        text: 'WORKSPACE'
+        color: 0.47, 0.52, 0.63, 1
+        font_size: '10sp'
+        size_hint_y: None
+        height: dp(24)
+        halign: 'left'
+        valign: 'middle'
+        text_size: self.size
+    NavButton:
+        text: 'Overview'
+        size_hint_y: None
+        height: dp(46)
+        on_release: app.screen_manager.current = 'home'
+    NavButton:
+        text: 'Inbox'
+        size_hint_y: None
+        height: dp(46)
+        on_release: app.screen_manager.current = 'inbox'
+    NavButton:
+        text: 'Compose'
+        size_hint_y: None
+        height: dp(46)
+        on_release: app.screen_manager.current = 'send_email'
+    NavButton:
+        text: 'Network activity'
+        size_hint_y: None
+        height: dp(46)
+        on_release: app.screen_manager.current = 'network'
+    Widget:
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_y: None
+        height: dp(76)
+        spacing: dp(7)
+        Label:
+            text: 'CONNECTED ACCOUNT'
+            color: 0.47, 0.52, 0.63, 1
+            font_size: '9sp'
+            size_hint_y: None
+            height: dp(18)
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+        Label:
+            text: app.user_email if app.user_email else 'Not connected'
+            color: 0.84, 0.86, 0.90, 1
+            font_size: '11sp'
+            shorten: True
+            shorten_from: 'right'
+            halign: 'left'
+            valign: 'middle'
+            text_size: self.size
+    NavButton:
+        text: 'Sign out'
+        size_hint_y: None
+        height: dp(44)
+        on_release: app.screen_manager.get_screen('home').logout()

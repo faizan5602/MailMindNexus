@@ -1,26 +1,74 @@
+#:import dp kivy.metrics.dp
+
 <InboxScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
     BoxLayout:
-        orientation: 'vertical'
-        padding: 20
-        spacing: 10
-
-        Label:
-            text: "Inbox"
-            font_size: 28
-            size_hint_y: None
-            height: 60
-
-        ScrollView:
-            GridLayout:
-                id: email_container
-                cols: 1
-                spacing: 10
+        orientation: 'horizontal'
+        NavigationRail:
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(38), dp(28), dp(38), dp(24)
+            spacing: dp(14)
+            BoxLayout:
+                orientation: 'horizontal'
                 size_hint_y: None
-                height: self.minimum_height
-
-
-        Button:
-            text: "Back to Home"
-            size_hint_y: None
-            height: 50
-            on_press: root.go_back_home()
+                height: dp(62)
+                BoxLayout:
+                    orientation: 'vertical'
+                    Label:
+                        text: 'Inbox'
+                        color: 0.12, 0.15, 0.22, 1
+                        font_size: '28sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                    Label:
+                        text: 'Your latest messages from Gmail'
+                        color: 0.44, 0.48, 0.55, 1
+                        font_size: '12sp'
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                QuietButton:
+                    id: refresh_button
+                    text: 'Refresh'
+                    size_hint: None, None
+                    size: dp(112), dp(40)
+                    on_release: root.refresh_inbox()
+            Label:
+                id: status
+                text: 'Connect an account to load messages.'
+                color: 0.42, 0.46, 0.53, 1
+                font_size: '11sp'
+                size_hint_y: None
+                height: dp(24)
+                halign: 'left'
+                valign: 'middle'
+                text_size: self.size
+            Label:
+                id: empty_state
+                text: 'Your inbox is empty.'
+                color: 0.49, 0.53, 0.60, 1
+                font_size: '14sp'
+                size_hint_y: None
+                height: dp(34)
+                halign: 'center'
+                valign: 'middle'
+                opacity: 0
+                disabled: True
+            ScrollView:
+                do_scroll_x: False
+                bar_width: dp(5)
+                GridLayout:
+                    id: email_container
+                    cols: 1
+                    spacing: dp(8)
+                    padding: 0, dp(2)
+                    size_hint_y: None
+                    height: self.minimum_height

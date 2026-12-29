@@ -1,29 +1,175 @@
 <HomeScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
     BoxLayout:
-        orientation: 'vertical'
-        padding: 30
-        spacing: 20
-
-        Label:
-            text: "Welcome!"
-            font_size: 32
-            size_hint_y: None
-            height: 80
-
-        Button:
-            text: "Inbox"
-            size_hint_y: None
-            height: 60
-            on_press: root.go_to_inbox()
-
-        Button:
-            text: "Send Email"
-            size_hint_y: None
-            height: 60
-            on_press: root.go_to_send_email()
-
-        Button:
-            text: "Logout"
-            size_hint_y: None
-            height: 60
-            on_press: root.logout()
+        orientation: 'horizontal'
+        NavigationRail:
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(42), dp(34), dp(42), dp(34)
+            spacing: dp(24)
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: dp(82)
+                spacing: dp(6)
+                Label:
+                    text: 'Good to see you'
+                    color: 0.12, 0.15, 0.22, 1
+                    font_size: '30sp'
+                    bold: True
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    text: 'Your email workspace, in one calm place.'
+                    color: 0.43, 0.47, 0.55, 1
+                    font_size: '14sp'
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: dp(190)
+                padding: dp(28)
+                spacing: dp(12)
+                canvas.before:
+                    Color:
+                        rgba: 0.16, 0.18, 0.29, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(18)]
+                Label:
+                    text: 'A more focused inbox'
+                    color: 1, 1, 1, 1
+                    font_size: '24sp'
+                    bold: True
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    text: 'Connect Gmail to securely sync messages, read them here, and send through encrypted SMTP.'
+                    color: 0.79, 0.82, 0.88, 1
+                    font_size: '14sp'
+                    halign: 'left'
+                    valign: 'top'
+                    text_size: self.width, None
+                PrimaryButton:
+                    text: 'Open inbox'
+                    size_hint: None, None
+                    size: dp(150), dp(42)
+                    on_release: root.go_to_inbox()
+            BoxLayout:
+                orientation: 'horizontal'
+                spacing: dp(18)
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(22)
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(15)]
+                    Label:
+                        text: 'COMPOSE'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '11sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                        size_hint_y: None
+                        height: dp(24)
+                    Label:
+                        text: 'Write a thoughtful message and send it securely with Gmail SMTP.'
+                        color: 0.15, 0.18, 0.25, 1
+                        font_size: '15sp'
+                        halign: 'left'
+                        valign: 'top'
+                        text_size: self.width, None
+                    QuietButton:
+                        text: 'New message'
+                        size_hint: None, None
+                        size: dp(148), dp(42)
+                        on_release: root.go_to_send_email()
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: dp(22)
+                    spacing: dp(10)
+                    canvas.before:
+                        Color:
+                            rgba: 1, 1, 1, 1
+                        RoundedRectangle:
+                            pos: self.pos
+                            size: self.size
+                            radius: [dp(15)]
+                    Label:
+                        text: 'CONNECTIONS'
+                        color: 0.43, 0.47, 0.55, 1
+                        font_size: '11sp'
+                        bold: True
+                        halign: 'left'
+                        valign: 'middle'
+                        text_size: self.size
+                        size_hint_y: None
+                        height: dp(24)
+                    Label:
+                        text: 'Review real OAuth, HTTPS, SMTP/TLS, and local database activity.'
+                        color: 0.15, 0.18, 0.25, 1
+                        font_size: '15sp'
+                        halign: 'left'
+                        valign: 'top'
+                        text_size: self.width, None
+                    QuietButton:
+                        text: 'Network activity'
+                        size_hint: None, None
+                        size: dp(168), dp(42)
+                        on_release: root.go_to_network()
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: dp(76)
+                padding: dp(18), dp(10)
+                spacing: dp(3)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(12)]
+                Label:
+                    text: 'SIGNED IN AS'
+                    color: 0.46, 0.49, 0.56, 1
+                    font_size: '9sp'
+                    bold: True
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                    size_hint_y: None
+                    height: dp(17)
+                Label:
+                    id: account_label
+                    text: 'Not connected'
+                    color: 0.16, 0.19, 0.27, 1
+                    font_size: '13sp'
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    id: database_label
+                    text: 'MySQL status is checked during sign-in.'
+                    color: 0.46, 0.49, 0.56, 1
+                    font_size: '10sp'
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size

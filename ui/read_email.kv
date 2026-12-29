@@ -1,34 +1,80 @@
+#:import dp kivy.metrics.dp
+
 <ReadEmailScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.96, 0.97, 0.98, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
     BoxLayout:
-        orientation: 'vertical'
-        padding: 20
-        spacing: 10
-
-        Label:
-            id: email_sender
-            text: "From: "
-            font_size: 20
-            size_hint_y: None
-            height: 50
-
-        Label:
-            id: email_subject
-            text: "Subject: "
-            font_size: 18
-            size_hint_y: None
-            height: 50
-
-        ScrollView:
-            Label:
-                id: email_body
-                text: ""
-                font_size: 16
+        orientation: 'horizontal'
+        NavigationRail:
+        BoxLayout:
+            orientation: 'vertical'
+            padding: dp(38), dp(28), dp(38), dp(28)
+            spacing: dp(15)
+            BoxLayout:
+                orientation: 'horizontal'
                 size_hint_y: None
-                height: self.texture_size[1]
-                text_size: self.width, None
-
-        Button:
-            text: "Back to Inbox"
-            size_hint_y: None
-            height: 50
-            on_press: root.go_back_inbox()
+                height: dp(48)
+                QuietButton:
+                    text: 'Back to inbox'
+                    size_hint: None, None
+                    size: dp(140), dp(40)
+                    on_release: root.go_back_inbox()
+            BoxLayout:
+                orientation: 'vertical'
+                padding: dp(28)
+                spacing: dp(12)
+                canvas.before:
+                    Color:
+                        rgba: 1, 1, 1, 1
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [dp(16)]
+                Label:
+                    id: email_subject
+                    text: 'No subject'
+                    color: 0.12, 0.15, 0.22, 1
+                    font_size: '23sp'
+                    bold: True
+                    size_hint_y: None
+                    height: dp(42)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    id: email_sender
+                    text: 'Unknown sender'
+                    color: 0.27, 0.31, 0.39, 1
+                    font_size: '13sp'
+                    size_hint_y: None
+                    height: dp(26)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                Label:
+                    id: email_date
+                    text: ''
+                    color: 0.48, 0.51, 0.58, 1
+                    font_size: '11sp'
+                    size_hint_y: None
+                    height: dp(22)
+                    halign: 'left'
+                    valign: 'middle'
+                    text_size: self.size
+                ScrollView:
+                    do_scroll_x: False
+                    bar_width: dp(5)
+                    Label:
+                        id: email_body
+                        text: ''
+                        color: 0.17, 0.20, 0.27, 1
+                        font_size: '14sp'
+                        size_hint_y: None
+                        height: max(self.texture_size[1], dp(160))
+                        text_size: self.width, None
+                        halign: 'left'
+                        valign: 'top'

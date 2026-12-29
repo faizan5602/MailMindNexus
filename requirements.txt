@@ -1,0 +1,5 @@
+Kivy>=2.3,<3
+google-api-python-client>=2.130
+google-auth-oauthlib>=1.2
+keyring>=25
+mysql-connector-python>=8.4

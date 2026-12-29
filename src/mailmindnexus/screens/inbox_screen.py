@@ -1,13 +1,13 @@
 from kivy.app import App
-from kivy.lang import Builder
 from kivy.uix.button import Button
 from kivy.uix.screenmanager import Screen
 
-from services.gmail_api_client import fetch_emails
-from screens.async_support import run_in_background
-from services.storage import cache_emails, get_cached_emails
+from mailmindnexus.services.gmail_api_client import fetch_emails
+from mailmindnexus.screens.async_support import run_in_background
+from mailmindnexus.services.storage import cache_emails, get_cached_emails
+from mailmindnexus.ui import load_layout
 
-Builder.load_file("ui/inbox.kv")
+load_layout("inbox.kv")
 
 
 class InboxScreen(Screen):

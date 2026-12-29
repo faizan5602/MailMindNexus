@@ -1,18 +1,18 @@
 from kivy.app import App
 from kivy.graphics import Color, RoundedRectangle
-from kivy.lang import Builder
 from kivy.metrics import dp
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.label import Label
 from kivy.uix.screenmanager import Screen
 
-from services.gmail_api_client import get_profile
-from services.network_activity import get_activity
-from screens.async_support import run_in_background
-from services.smtp_client import test_smtp_connection
-from services.storage import check_connection
+from mailmindnexus.services.gmail_api_client import get_profile
+from mailmindnexus.services.network_activity import get_activity
+from mailmindnexus.screens.async_support import run_in_background
+from mailmindnexus.services.smtp_client import test_smtp_connection
+from mailmindnexus.services.storage import check_connection
+from mailmindnexus.ui import load_layout
 
-Builder.load_file("ui/network.kv")
+load_layout("network.kv")
 
 
 class ActivityRow(BoxLayout):

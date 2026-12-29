@@ -6,8 +6,8 @@ import time
 from email.message import EmailMessage
 from email.utils import parseaddr
 
-from services.gmail_api_client import get_access_token, get_profile
-from services.network_activity import record_activity
+from mailmindnexus.services.gmail_api_client import get_access_token, get_profile
+from mailmindnexus.services.network_activity import record_activity
 
 SMTP_HOST = "smtp.gmail.com"
 SMTP_PORT = 587

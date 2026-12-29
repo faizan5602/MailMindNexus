@@ -1,6 +1,6 @@
 """Compatibility alias for the original compose screen name."""
 
-from screens.send_email_screen import SendEmailScreen
+from mailmindnexus.screens.send_email_screen import SendEmailScreen
 
 
 class EmailScreen(SendEmailScreen):

@@ -3,7 +3,7 @@
 import os
 import time
 
-from services.network_activity import record_activity
+from mailmindnexus.services.network_activity import record_activity
 
 
 def is_configured():

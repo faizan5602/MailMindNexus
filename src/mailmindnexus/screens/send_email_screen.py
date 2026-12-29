@@ -1,12 +1,12 @@
 from kivy.app import App
-from kivy.lang import Builder
 from kivy.uix.screenmanager import Screen
 
-from screens.async_support import run_in_background
-from services import ai_assistant
-from services.smtp_client import send_email
+from mailmindnexus.screens.async_support import run_in_background
+from mailmindnexus.services import ai_assistant
+from mailmindnexus.services.smtp_client import send_email
+from mailmindnexus.ui import load_layout
 
-Builder.load_file("ui/send_email.kv")
+load_layout("send_email.kv")
 
 
 class SendEmailScreen(Screen):

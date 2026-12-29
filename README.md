@@ -86,13 +86,16 @@ and local services.
 
 ```text
 MailMindNexus/
-├── docs/                 # Architecture, development, security, and user guides
-├── screens/              # Kivy screen controllers and async UI helpers
-├── services/             # Gmail, SMTP, AI, MySQL, and activity integrations
-├── ui/                   # Kivy layouts and shared theme components
-├── main.py               # Desktop application entry point
-├── requirements.txt      # Runtime dependencies
-└── README.md             # Setup and product overview
+├── docs/                         # Architecture, development, security, user guides
+├── src/
+│   └── mailmindnexus/
+│       ├── screens/              # Kivy screen controllers and async UI helpers
+│       ├── services/             # Gmail, SMTP, AI, MySQL, activity integrations
+│       ├── ui/                   # Kivy layouts and shared theme components
+│       └── app.py                # Desktop application composition and window setup
+├── main.py                       # Repository-level application launcher
+├── requirements.txt              # Runtime dependencies
+└── README.md                     # Setup and product overview
 ```
 
 See the [architecture guide](docs/ARCHITECTURE.md), [development guide](docs/DEVELOPMENT.md),

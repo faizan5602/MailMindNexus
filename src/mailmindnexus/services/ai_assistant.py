@@ -6,7 +6,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from services.network_activity import record_activity
+from mailmindnexus.services.network_activity import record_activity
 
 API_URL = "https://api.openai.com/v1/chat/completions"
 

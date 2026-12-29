@@ -1,8 +1,9 @@
 from kivy.app import App
-from kivy.lang import Builder
 from kivy.uix.screenmanager import Screen
 
-Builder.load_file("ui/home.kv")
+from mailmindnexus.ui import load_layout
+
+load_layout("home.kv")
 
 
 class HomeScreen(Screen):

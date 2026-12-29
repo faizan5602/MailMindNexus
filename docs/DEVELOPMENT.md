@@ -24,9 +24,11 @@ README for OAuth, MySQL, and optional AI configuration.
 
 ## Making changes
 
-- Keep screen behavior in `screens/` and service/network logic in `services/`.
+- Keep application code under `src/mailmindnexus/`. Put screen behavior in
+  `screens/`, service/network logic in `services/`, and Kivy layouts in `ui/`.
 - Keep reusable visual rules in `ui/theme.kv`; screen-specific layout belongs
-  in the matching `ui/*.kv` file.
+  in the matching `ui/*.kv` file. Load layouts through `mailmindnexus.ui` so
+  the app works regardless of the current working directory.
 - Keep credentials, generated tokens, and local environment files out of git.
 - Perform blocking network and database work with `run_in_background` rather
   than on Kivy's UI thread.
@@ -36,7 +38,7 @@ README for OAuth, MySQL, and optional AI configuration.
 Check Python syntax without opening the desktop window:
 
 ```powershell
-python -m compileall main.py screens services
+python -m compileall main.py src/mailmindnexus
 ```
 
 Then launch `python main.py` to validate KV loading, screen navigation, and

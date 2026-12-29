@@ -1,0 +1,1 @@
+"""MailMind Nexus desktop email client."""

@@ -1,12 +1,12 @@
 from kivy.app import App
-from kivy.lang import Builder
 from kivy.uix.screenmanager import Screen
 
-from screens.async_support import run_in_background
-from services.gmail_api_client import get_profile
-from services.storage import check_connection
+from mailmindnexus.screens.async_support import run_in_background
+from mailmindnexus.services.gmail_api_client import get_profile
+from mailmindnexus.services.storage import check_connection
+from mailmindnexus.ui import load_layout
 
-Builder.load_file("ui/login.kv")
+load_layout("login.kv")
 
 
 class LoginScreen(Screen):

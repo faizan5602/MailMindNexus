@@ -7,7 +7,7 @@ import time
 from email.header import decode_header, make_header
 from pathlib import Path
 
-from services.network_activity import record_activity
+from mailmindnexus.services.network_activity import record_activity
 
 SCOPES = ["https://mail.google.com/"]
 KEYRING_SERVICE = "MailMindNexus"

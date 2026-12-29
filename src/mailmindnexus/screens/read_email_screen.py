@@ -1,7 +1,8 @@
-from kivy.lang import Builder
 from kivy.uix.screenmanager import Screen
 
-Builder.load_file("ui/read_email.kv")
+from mailmindnexus.ui import load_layout
+
+load_layout("read_email.kv")
 
 
 class ReadEmailScreen(Screen):
